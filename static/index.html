@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InvoiceDesk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#111318;--ink2:#41444d;--mute:#6b6f7b;--line:#e6e8ec;--soft:#f3f4f6;--soft2:#e9ebef;
+  --accent:#111318;
+  --ok:#0f7a55;--ok-bg:#e6f4ee;--hold:#9a5b00;--hold-bg:#fdf2dc;--rev:#3a4c8c;--rev-bg:#e9edf8;--rej:#b8243a;--rej-bg:#fbe8eb;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+svg{display:block}
+.hide{display:none!important}
+.sub{color:var(--mute);font-size:13px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.4px;margin:0}
+h2{font-size:15px;font-weight:600;margin:0 0 14px}
+
+/* header */
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hbar{max-width:1280px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.3px}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+nav{display:flex;gap:2px;height:100%}
+nav button{border:0;background:none;padding:0 14px;height:100%;color:var(--mute);font-weight:500;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+nav .badge{font-size:11px;background:var(--soft2);color:var(--ink2);padding:0 7px;border-radius:99px;font-weight:600}
+.hright{margin-left:auto;display:flex;align-items:center;gap:14px}
+.status{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%;background:#b8bcc6}.dot.on{background:#18a86b}
+
+/* layout */
+main{max-width:1280px;margin:0 auto;padding:28px 24px 40px}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.phead .sub{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{border-color:#b9bdc6}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.pri:hover{background:#2b2e36}
+.btn.sm{padding:5px 11px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* overview */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.stat{padding:18px 20px}
+.stat .k{font-size:12.5px;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:7px}
+.stat .k i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-1px;margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .h{font-size:12.5px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.mix{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--soft2);gap:2px}
+.mix i{display:block;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;margin-top:16px;align-items:start}
+.po{padding:12px 0;border-top:1px solid var(--line)}.po:first-of-type{border-top:0;padding-top:0}
+.po .t{display:flex;justify-content:space-between;font-weight:600;font-size:13.5px}
+.po .d{color:var(--mute);font-size:12px;margin-top:2px}
+.bar{height:6px;border-radius:4px;background:var(--soft2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.bar i.full{background:var(--hold)}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;padding:0 12px 10px;font-weight:600;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.empty{color:var(--mute);text-align:center;padding:44px 20px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.APPROVE{background:var(--ok-bg);color:var(--ok)}.pill.HOLD{background:var(--hold-bg);color:var(--hold)}
+.pill.NEEDS_REVIEW{background:var(--rev-bg);color:var(--rev)}.pill.REJECT{background:var(--rej-bg);color:var(--rej)}
+.pill.RUNNING{background:var(--soft2);color:var(--ink2)}.pill.RUNNING:before{animation:pulse 1s infinite}
+
+/* process */
+.pgrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.drop{border:1.5px dashed #c6cad3;border-radius:12px;padding:28px 14px;text-align:center;color:var(--mute);cursor:pointer;transition:.15s;background:var(--soft)}
+.drop:hover,.drop.over{border-color:var(--ink);color:var(--ink);background:#fff}
+.drop svg{width:24px;height:24px;margin:0 auto 8px}
+.drop b{display:block;color:var(--ink);font-weight:600}
+.sample{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.sample:first-child{border-top:0;padding-top:0}
+.sample .n{width:22px;height:22px;border-radius:6px;background:var(--soft2);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--ink2);flex:none}
+.sample .g{flex:1;min-width:0}.sample .t{font-weight:600;font-size:13.5px}.sample .d{color:var(--mute);font-size:12px}
+.sample.happy .n{background:var(--ok-bg);color:var(--ok)}.sample.fraud .n{background:var(--rej-bg);color:var(--rej)}
+.sample .tg{font-size:10.5px;font-weight:600;color:var(--mute);margin-left:6px}
+.hint{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink2);margin-top:14px}
+
+.runhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.runhead .fn{font-weight:700;font-size:16px;letter-spacing:-.2px;word-break:break-all}
+.runhead .sub{margin-left:auto}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:18px 0 4px}
+.steps div{min-width:0}
+.steps i{display:block;height:4px;border-radius:2px;background:var(--soft2)}
+.steps span{display:block;font-size:11px;color:var(--mute);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps .ok i{background:var(--ink)}.steps .warn i{background:#d9930d}.steps .fail i,.steps .error i{background:var(--rej)}.steps .skip i{background:#c6cad3}
+.steps .running i{background:var(--ink);animation:pulse 1s infinite}.steps .running span,.steps .ok span,.steps .warn span,.steps .fail span{color:var(--ink2)}
+@keyframes pulse{50%{opacity:.3}}
+
+.verdict{border-radius:12px;padding:20px 22px;margin-top:16px}
+.verdict.APPROVE{background:var(--ok-bg)}.verdict.HOLD{background:var(--hold-bg)}.verdict.NEEDS_REVIEW{background:var(--rev-bg)}.verdict.REJECT{background:var(--rej-bg)}
+.verdict .big{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.verdict.APPROVE .big{color:var(--ok)}.verdict.HOLD .big{color:var(--hold)}.verdict.NEEDS_REVIEW .big{color:var(--rev)}.verdict.REJECT .big{color:var(--rej)}
+.verdict p{margin:6px 0 0;color:var(--ink2);max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.fact{background:#ffffffc0;border-radius:10px;padding:9px 12px;min-width:0}
+.fact small{display:block;color:var(--mute);font-size:11px;font-weight:500}
+.fact b{font-size:13.5px;font-weight:600;word-break:break-word}
+.why{margin:14px 0 0;padding:0;list-style:none}
+.why li{padding:8px 0 8px 18px;position:relative;border-top:1px solid #0000000d;color:var(--ink2)}
+.why li:before{content:"";position:absolute;left:2px;top:16px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+.next{margin-top:12px;font-weight:600}.next span{color:var(--mute);font-weight:500}
+details{margin-top:10px}
+details summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2)}
+pre.box{background:#ffffffc0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font:12.5px/1.55 ui-monospace,Consolas,monospace;margin:8px 0 0;max-height:300px;overflow:auto}
+
+.tabs{display:flex;gap:2px;background:var(--soft);padding:3px;border-radius:10px;width:max-content;margin:18px 0 6px}
+.tabs button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0000001a}
+
+.stage{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.stage:first-child{border-top:0}
+.stage.pending{opacity:.4}
+.ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--soft2);color:var(--mute);font-weight:700;font-size:12px;margin-top:1px}
+.ico.ok{background:var(--ink);color:#fff}.ico.warn{background:var(--hold-bg);color:var(--hold)}.ico.fail,.ico.error{background:var(--rej-bg);color:var(--rej)}
+.ico.running{background:var(--ink);color:#fff;animation:pulse 1s infinite}
+.stage .b{flex:1;min-width:0}.stage .nm{font-weight:600}.stage .dt{color:var(--mute);font-size:13px;word-break:break-word}
+.stage .ms{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.checks{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}
+.checks li{display:flex;gap:8px;padding:4px 0;color:var(--ink2)}
+.st{width:12px;flex:none;font-weight:700}.st.pass{color:var(--ok)}.st.fail{color:var(--rej)}.st.warn{color:var(--hold)}.st.info{color:var(--mute)}
+.note{background:var(--soft);border-radius:8px;padding:7px 11px;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.stage pre.box{background:var(--soft)}
+
+.docgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:12px}
+iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.kv td{padding:8px 0}.kv td:first-child{color:var(--mute);width:120px}
+.miss{color:var(--rej);font-weight:600}
+
+/* history */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--card);min-width:260px;flex:1;max-width:380px}
+.search input{border:0;background:none;outline:0;flex:1}
+.search svg{width:15px;height:15px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:99px;font-weight:500;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* rules */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span{background:var(--soft);border-radius:8px;padding:6px 11px;font-weight:500;font-size:13px}
+.flow span.ai{background:var(--rev-bg);color:var(--rev)}
+.flow em{color:#b0b4bd;font-style:normal}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.rule b{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rule p{margin:0;color:var(--ink2);font-size:13px}
+.cfg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cfg small{display:block;color:var(--mute);font-size:12px}.cfg b{font-size:15px}
+
+/* drawer + toast */
+.overlay{position:fixed;inset:0;background:#11131870;display:none;justify-content:flex-end;z-index:30}
+.overlay.on{display:flex}
+.drawer{width:min(860px,100%);background:var(--bg);height:100%;overflow:auto;padding:20px}
+.drawer .top{display:flex;justify-content:flex-end;margin-bottom:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:40;box-shadow:0 6px 20px #0003}
+
+@media(max-width:1080px){.ogrid{grid-template-columns:1fr}.docgrid{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .stats{grid-template-columns:1fr 1fr}.pgrid{grid-template-columns:1fr}.rules,.cfg{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}.steps span{display:none}
+  .hbar{gap:12px;padding:0 16px}.status span{display:none}main{padding:20px 16px 32px}
+  nav button{padding:0 9px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="brand"><div class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg></div>InvoiceDesk</div>
+    <nav id="nav"></nav>
+    <div class="hright">
+      <div class="status" title="AI extraction status"><i class="dot" id="hdot"></i><span id="health">Checking AI…</span></div>
+      <button class="btn sm" onclick="resetAll()">Reset demo</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- OVERVIEW -->
+  <section id="v-dash">
+    <div class="phead">
+      <div><h1>Overview</h1><div class="sub" id="dsub">Every invoice processed, what was decided, and why.</div></div>
+      <button class="btn pri" onclick="go('run')">Process an invoice</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">Decision mix</h2><span class="sub" id="mixn"></span></div><div id="mix"></div></div>
+    <div class="ogrid">
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">Recent runs</h2><button class="btn sm" onclick="go('hist')">View all</button></div><div class="tw" id="recent"></div></div>
+      <div class="card"><h2>PO utilisation</h2><div id="pos"></div></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="v-run" class="hide">
+    <div class="phead"><div><h1>Process an invoice</h1><div class="sub">Upload a PDF or run a prepared scenario. Each stage appears as it runs.</div></div></div>
+    <div class="pgrid">
+      <div class="stack">
+        <div class="card">
+          <div class="drop" id="drop" onclick="document.getElementById('file').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>Upload invoice PDF</b>Drop a file here or click to browse</div>
+          <input type="file" id="file" accept="application/pdf" class="hide">
+        </div>
+        <div class="card"><h2>Demo scenarios</h2><div id="samples"></div>
+          <div class="hint"><span style="color:var(--ok);font-weight:600">Green</span> = happy path · <span style="color:var(--rej);font-weight:600">red</span> = fraud and control checks · grey = messy-data edge cases.<br>Run #2 then #3 to see split-PO balance tracking. Running any invoice twice triggers duplicate detection.</div></div>
+      </div>
+      <div id="live"><div class="card empty">No run yet.<br>Pick a scenario or upload a PDF to watch it run.</div></div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="v-hist" class="hide">
+    <div class="phead"><div><h1>History</h1><div class="sub">Every run with its outcome. Click a row for the full reasoning.</div></div></div>
+    <div class="card">
+      <div class="tools">
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search vendor, invoice #, PO…" oninput="query=this.value.toLowerCase();drawHist()"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="tw"><table id="hist"></table></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="v-rules" class="hide">
+    <div class="phead"><div><h1>How decisions are made</h1><div class="sub">AI reads the invoice and writes the explanation. Fixed rules make the decision, so every outcome can be audited.</div></div></div>
+    <div class="card"><h2>Pipeline</h2><div class="flow" id="flow"></div></div>
+    <div class="rules" id="rules"></div>
+    <div class="card" style="margin-top:16px"><h2>Policy settings</h2><div class="cfg" id="cfg"></div></div>
+  </section>
+</main>
+
+<div class="overlay" id="ov" onclick="if(event.target===this)closeDrawer()"><div class="drawer"><div class="top"><button class="btn sm" onclick="closeDrawer()">Close ✕</button></div><div id="drawer"></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=n=>n==null?'—':Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const LABEL={APPROVE:'Approved',HOLD:'On hold',NEEDS_REVIEW:'Needs review',REJECT:'Rejected'};
+const COL={APPROVE:'#0f7a55',HOLD:'#d9930d',NEEDS_REVIEW:'#3a4c8c',REJECT:'#b8243a'};
+const NEXT={APPROVE:'Release for payment on normal terms.',HOLD:'Route to the PO owner to approve the overage, amend the PO, or request a corrected invoice.',NEEDS_REVIEW:'Send to an AP reviewer and request the missing or unclear information from the vendor.',REJECT:'Do not pay. Notify the vendor and escalate to procurement if needed.'};
+const pill=d=>`<span class="pill ${d||'RUNNING'}">${LABEL[d]||'Running'}</span>`;
+const extr=e=>(e||'').replace('offline mock (sidecar)','offline fallback');
+const NAV=[['dash','Overview'],['run','Process'],['hist','History'],['rules','Rules']];
+let view='dash',current=null,timer=null,poll=null,filter='ALL',query='',RUNS=[],STATS=null,ST={};
+const OPEN=new Set(); // remembers which <details> are expanded across live re-renders
+
+async function j(u,o){const r=await fetch(u,o);if(!r.ok){let m=await r.text();try{m=JSON.parse(m).detail||m}catch(e){}throw new Error(m||r.statusText)}return r.json()}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+function drawNav(){$('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}${k==='hist'&&RUNS.length?`<span class="badge">${RUNS.length}</span>`:''}</button>`).join('')}
+function go(v){
+  view=v;['dash','run','hist','rules'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  history.replaceState(null,'','#'+(v==='run'&&current?'run='+current:v));
+  drawNav();refresh();
+}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k)}},true);
+const det=(k,summary,body)=>`<details data-k="${k}" ${OPEN.has(k)?'open':''}><summary>${summary}</summary>${body}</details>`;
+
+/* ---------------- data */
+async function refresh(){
+  try{
+    const [s,runs]=await Promise.all([j('/api/stats'),j('/api/runs')]);RUNS=runs;STATS=s;drawNav();
+    if(view==='dash')drawDash();if(view==='hist')drawHist();if(view==='rules')drawRules();
+  }catch(e){}
+}
+function drawDash(){
+  const s=STATS,runs=RUNS,b=s.by_decision,n=k=>b[k]||0,done=s.runs,wait=n('HOLD')+n('NEEDS_REVIEW');
+  $('#dsub').textContent=done?`${done} invoice${done>1?'s':''} processed · ${n('APPROVE')} approved automatically · ${wait} waiting on a person · ${n('REJECT')} rejected`:'Nothing processed yet. Run a demo scenario to get started.';
+  const tile=(k,c,v,h)=>`<div class="card stat"><div class="k">${c?`<i style="background:${c}"></i>`:''}${k}</div><div class="v">${v}</div><div class="h">${h}</div></div>`;
+  $('#stats').innerHTML=tile('Processed','',done,(k=>k?`${k} running now`:'All runs complete')(runs.filter(r=>r.status!=='done').length))+
+    tile('Approved',COL.APPROVE,n('APPROVE'),`${fm(s.approved_value)} released`)+
+    tile('Waiting on a person',COL.HOLD,wait,`${fm(s.waiting_value)} held · ${n('HOLD')} hold, ${n('NEEDS_REVIEW')} review`)+
+    tile('Rejected',COL.REJECT,n('REJECT'),`${fm(s.rejected_value)} stopped`);
+  const tot=done||1;
+  $('#mixn').textContent=done?`${done} decisions`:'';
+  $('#mix').innerHTML=`<div class="mix">${done?Object.keys(LABEL).filter(k=>n(k)).map(k=>`<i style="width:${n(k)/tot*100}%;background:${COL[k]}" title="${LABEL[k]}: ${n(k)}"></i>`).join(''):''}</div><div class="legend">${Object.entries(LABEL).map(([k,l])=>`<span><i style="background:${COL[k]}"></i>${l} · <b style="color:var(--ink)">${n(k)}</b></span>`).join('')}</div>`;
+  $('#recent').innerHTML=runs.length?`<table><tr><th>Vendor</th><th>Invoice</th><th class="num">Total</th><th>Decision</th></tr>${runs.slice(0,6).map(r=>`<tr class="click" onclick="openRun(${r.id})"><td><b>${esc(r.vendor||r.filename)}</b><div class="sub">#${r.id} · ${esc(r.po_number||'no PO')}</div></td><td>${esc(r.invoice_number||'—')}</td><td class="num">${fm(r.total)}</td><td>${pill(r.status==='done'?r.decision:null)}</td></tr>`).join('')}</table>`:'<div class="empty">No runs yet.</div>';
+  $('#pos').innerHTML=s.pos.map(p=>{const pc=Math.min(100,p.billed/p.amount*100);return `<div class="po"><div class="t"><span>${esc(p.po)}</span><span>${Math.round(pc)}%</span></div><div class="d">${esc(p.vendor)} · ${fm(p.billed)} of ${fm(p.amount)}</div><div class="bar"><i class="${pc>=99.9?'full':''}" style="width:${pc}%"></i></div></div>`}).join('');
+}
+function drawHist(){
+  const opts=[['ALL','All'],['APPROVE','Approved'],['HOLD','On hold'],['NEEDS_REVIEW','Needs review'],['REJECT','Rejected']];
+  $('#chips').innerHTML=opts.map(([k,l])=>`<button class="chip ${filter===k?'on':''}" onclick="filter='${k}';drawHist()">${l}</button>`).join('');
+  const rows=RUNS.filter(r=>(filter==='ALL'||r.decision===filter)&&(!query||[r.filename,r.vendor,r.invoice_number,r.po_number,LABEL[r.decision]].join(' ').toLowerCase().includes(query)));
+  $('#hist').innerHTML=`<tr><th>#</th><th>Vendor</th><th>Invoice</th><th class="num">Total</th><th>PO</th><th>Decision</th><th>Extracted by</th><th>When (UTC)</th></tr>`+
+    (rows.length?rows.map(r=>`<tr class="click" onclick="openRun(${r.id})"><td class="sub">${r.id}</td><td><b>${esc(r.vendor||'Unknown vendor')}</b><div class="sub">${esc(r.filename)}</div></td><td>${esc(r.invoice_number||'—')}</td><td class="num">${fm(r.total)}</td><td>${esc(r.po_number||'—')}</td><td>${pill(r.status==='done'?r.decision:null)}</td><td class="sub">${esc(extr(r.extractor))}</td><td class="sub">${esc((r.created_at||'').slice(5,16))}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">${RUNS.length?'No runs match this filter.':'No runs yet.'}</td></tr>`);
+}
+function drawRules(){
+  const s=STATS;
+  $('#flow').innerHTML=[['Ingest'],['Extract','ai'],['Validate'],['Vendor check'],['PO match'],['Duplicate check'],['Amount & balance'],['Decide'],['Explain','ai']].map(([x,c])=>`<span class="${c||''}">${x}${c?' · AI':''}</span>`).join('<em>→</em>');
+  const R=[['REJECT','Rejected','Duplicate invoice, or vendor not on the approved list. Never paid.'],['NEEDS_REVIEW','Needs review','Missing or unclear field, maths that doesn\'t add up, no or ambiguous PO, or the PO belongs to another vendor.'],['HOLD','On hold','Valid invoice that exceeds what is left on its PO beyond tolerance. The PO owner decides.'],['APPROVE','Approved','Every check passes. Flags such as an inferred PO are shown but do not block payment.'],['','Split POs','Each invoice is compared with the PO\'s remaining balance. Only approved invoices use up that balance.'],['','Never guesses','Unreadable fields stay empty. A total is never calculated from line items to fill a gap.'],['','Fraud signals','Totals that do not add up, another vendor\'s PO, a re-numbered duplicate, or hidden text telling the AI to approve. All go to a person.'],['','Credit notes','A negative total is a refund, not a bill. It is never paid and never counted against a PO.'],['','Foreign currency','Invoices not in the PO currency are not auto-compared without an agreed exchange rate.']];
+  $('#rules').innerHTML=R.map(([k,a,b])=>`<div class="card rule"><b>${k?pill(k):a}</b><p>${b}</p></div>`).join('');
+  if(s)$('#cfg').innerHTML=`<div><small>Amount tolerance</small><b>${s.config.tolerance_pct*100}% or ${fm(s.config.tolerance_abs)}</b><div class="sub">whichever is smaller</div></div><div><small>Minimum field confidence</small><b>${Math.round(s.config.min_confidence*100)}%</b><div class="sub">below this a person confirms the value</div></div><div><small>Decision precedence</small><b>Reject › Review › Hold › Approve</b><div class="sub">the strictest finding wins</div></div>`;
+}
+
+/* ---------------- process / live run */
+async function init(){
+  try{
+    const s=await j('/api/samples');
+    $('#samples').innerHTML=s.map((x,i)=>`<div class="sample ${x.kind}"><div class="n">${i+1}</div><div class="g"><div class="t">${esc(x.title)}</div><div class="d">${esc(x.desc)}</div></div><button class="btn sm" onclick="runSample('${esc(x.file)}',this)">Run</button></div>`).join('');
+  }catch(e){toast('Could not load demo scenarios')}
+  try{const h=await j('/api/health');$('#health').textContent=h.gemini_key?'Gemini connected':'Offline mode';$('#hdot').classList.toggle('on',h.gemini_key)}catch(e){$('#health').textContent='Server unreachable'}
+}
+async function runSample(f,btn){if(btn)btn.disabled=true;try{const r=await j('/api/runs/sample/'+encodeURIComponent(f),{method:'POST'});watch(r.id)}catch(e){toast('Could not start run: '+e.message)}finally{if(btn)btn.disabled=false}}
+const fi=$('#file');fi.onchange=()=>{if(fi.files[0])upload(fi.files[0]);fi.value=''};
+const dz=$('#drop');['dragover','dragenter'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f)upload(f)});
+async function upload(f){
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){toast('Please upload a PDF invoice');return}
+  const fd=new FormData();fd.append('file',f);
+  try{const r=await j('/api/runs',{method:'POST',body:fd});watch(r.id)}catch(e){toast('Upload failed: '+e.message)}
+}
+function watch(id){current=id;clearInterval(timer);ST.live={tab:'why',sig:''};go('run');tick();timer=setInterval(tick,500)}
+async function tick(){try{const r=await j('/api/runs/'+current);mount('live',r);if(r.status==='done'){clearInterval(timer);refresh()}}catch(e){}}
+function mount(el,r){
+  const s=ST[el]||(ST[el]={tab:'why'});const sig=JSON.stringify(r)+s.tab;
+  if(s.sig===sig)return; // nothing changed: don't re-render (avoids flicker during polling)
+  s.r=r;s.sig=sig;$('#'+(el==='drawer'?'drawer':'live')).innerHTML=renderRun(r,el,s.tab);
+}
+function setTab(el,t){ST[el].tab=t;mount(el,ST[el].r)}
+const ICON={ok:'✓',warn:'!',fail:'✕',error:'✕',skip:'–',running:'•'},SYM={pass:'✓',fail:'✕',warn:'!',info:'•'};
+function renderStage(s,el){
+  const o=s.output||{},checks=o.checks||[],ex=[];
+  if(o.warning)ex.push(`<div class="note">${esc(o.warning)}</div>`);
+  if(o.self_correction)ex.push(`<div class="note">↻ ${esc(o.self_correction)}</div>`);
+  const raw=o.extracted?det(`${el}-${s.run_id}-json`,'View extracted JSON',`<pre class="box">${esc(JSON.stringify(o.extracted,null,1))}</pre>`):'';
+  return `<div class="stage ${s.status}"><div class="ico ${s.status}">${ICON[s.status]||'?'}</div><div class="b"><div class="nm">${esc(s.name)}</div><div class="dt">${s.status==='running'?'Working…':esc(s.detail||'')}</div>${ex.join('')}
+   ${checks.length?`<ul class="checks">${checks.map(c=>`<li><span class="st ${c.status}">${SYM[c.status]||'•'}</span><span><b>${esc(c.name)}</b> — ${esc(c.msg)}</span></li>`).join('')}</ul>`:''}${raw}</div><div class="ms">${s.duration_ms!=null?(s.duration_ms/1000).toFixed(1)+'s':''}</div></div>`;
+}
+function renderRun(r,el,tab){
+  const done=r.status==='done',names=r.stage_names||[],by={};r.stages.forEach(s=>by[s.name]=s);
+  const steps=`<div class="steps">${names.map(n=>`<div class="${by[n]?by[n].status:''}" title="${esc(n)}${by[n]?': '+esc(by[n].detail||''):''}"><i></i><span>${esc(n)}</span></div>`).join('')}</div>`;
+  const rs=r.reasons||[],trig=rs.filter(x=>['reject','review','hold'].includes(x.level)),flags=rs.filter(x=>x.level==='flag'||x.level==='info');
+  const verdict=done?`<div class="verdict ${r.decision}"><div class="big">${LABEL[r.decision]}</div><p>${esc(r.summary)}</p>
+    <div class="facts"><div class="fact"><small>Vendor</small><b>${esc(r.vendor||'—')}</b></div><div class="fact"><small>Invoice #</small><b>${esc(r.invoice_number||'Missing')}</b></div><div class="fact"><small>Total</small><b>${fm(r.total)}</b></div><div class="fact"><small>PO</small><b>${esc(r.po_number||'None matched')}</b></div></div>
+    ${trig.length?`<ul class="why">${trig.map(x=>`<li>${esc(x.msg)}</li>`).join('')}</ul>`:''}
+    ${flags.length?det(`${el}-${r.id}-flags`,`${flags.length} note${flags.length>1?'s':''}`,`<ul class="why">${flags.map(x=>`<li>${esc(x.msg)}</li>`).join('')}</ul>`):''}
+    <div class="next"><span>Next step · </span>${NEXT[r.decision]}</div>
+    ${r.vendor_email?det(`${el}-${r.id}-mail`,'Draft message to vendor',`<pre class="box">${esc(r.vendor_email)}</pre>`):''}</div>`:'';
+  const pend=done?'':names.filter(n=>!by[n]).map(n=>`<div class="stage pending"><div class="ico">·</div><div class="b"><div class="nm">${esc(n)}</div></div></div>`).join('');
+  let body;
+  if(done&&tab==='doc'){
+    const d=r.extracted||{},li=d.line_items||[];
+    body=`<div class="docgrid"><iframe src="/api/runs/${r.id}/pdf" title="Invoice PDF"></iframe><div><h2>Extracted fields</h2><table class="kv">${[['Vendor',d.vendor_name],['Invoice #',d.invoice_number],['Date',d.invoice_date],['PO reference',d.po_reference],['Currency',d.currency],['Subtotal',d.subtotal],['Tax',d.tax],['Total',d.total]].map(([k,v])=>`<tr><td>${k}</td><td>${v==null||v===''?'<span class="miss">Not found</span>':`<b>${typeof v==='number'?fm(v):esc(v)}</b>`}</td></tr>`).join('')}</table>
+      <h2 style="margin-top:20px">Line items</h2><table>${li.map(x=>`<tr><td>${esc(x.description)}<div class="sub">${x.quantity??'—'} × ${fm(x.unit_price)}</div></td><td class="num"><b>${fm(x.amount)}</b></td></tr>`).join('')||'<tr><td class="sub">None extracted</td></tr>'}</table></div></div>`;
+  } else body=`<div style="margin-top:${done?4:14}px">${r.stages.map(s=>renderStage(s,el)).join('')}${pend}</div>`;
+  return `<div class="card"><div class="runhead"><span class="fn">${esc(r.filename)}</span>${pill(done?r.decision:null)}<span class="sub">Run #${r.id}${r.extractor?' · '+esc(extr(r.extractor)):''}</span></div>${steps}${verdict}
+   ${done?`<div class="tabs"><button class="${tab==='why'?'on':''}" onclick="setTab('${el}','why')">Stage-by-stage reasoning</button><button class="${tab==='doc'?'on':''}" onclick="setTab('${el}','doc')">Document &amp; extracted data</button></div>`:''}${body}</div>`;
+}
+async function openRun(id){try{const r=await j('/api/runs/'+id);ST.drawer={tab:'why'};mount('drawer',r);$('#ov').classList.add('on')}catch(e){toast('Could not open run')}}
+function closeDrawer(){$('#ov').classList.remove('on');$('#drawer').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+async function resetAll(){
+  if(!confirm('Clear all runs and restore PO balances?'))return;
+  try{await j('/api/reset',{method:'POST'});clearInterval(timer);current=null;ST={};OPEN.clear();$('#live').innerHTML='<div class="card empty">Demo data reset.<br>Pick a scenario to start.</div>';RUNS=[];toast('Demo data reset');refresh()}catch(e){toast('Reset failed')}
+}
+init();
+poll=setInterval(()=>{if(view!=='run')refresh()},3000);
+(()=>{const h=location.hash;if(h.startsWith('#run='))watch(+h.slice(5));else if(['#run','#hist','#rules'].includes(h))go(h.slice(1));else go('dash')})();
+</script>
+</body>
+</html>

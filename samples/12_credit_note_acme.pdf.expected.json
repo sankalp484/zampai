@@ -1,0 +1,27 @@
+{
+ "vendor_name": "Acme Office Supplies Ltd",
+ "invoice_number": "CN-0091",
+ "invoice_date": "2026-11-23",
+ "po_reference": "PO-1001",
+ "currency": "INR",
+ "subtotal": -500.0,
+ "tax": -40.0,
+ "total": -540.0,
+ "line_items": [
+  {
+   "description": "Returned toner cartridges (damaged)",
+   "quantity": -4,
+   "unit_price": 125.0,
+   "amount": -500.0
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.9
+ },
+ "suspicious_text": null,
+ "notes": ""
+}

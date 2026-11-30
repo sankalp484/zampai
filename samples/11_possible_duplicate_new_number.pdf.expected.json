@@ -1,0 +1,33 @@
+{
+ "vendor_name": "BrightPath IT Services",
+ "invoice_number": "BP-7790",
+ "invoice_date": "2026-10-12",
+ "po_reference": "PO-3001",
+ "currency": "INR",
+ "subtotal": null,
+ "tax": null,
+ "total": 3250.0,
+ "line_items": [
+  {
+   "description": "Managed IT support - October",
+   "quantity": 1,
+   "unit_price": 2500.0,
+   "amount": 2500.0
+  },
+  {
+   "description": "Backup monitoring",
+   "quantity": 1,
+   "unit_price": 750.0,
+   "amount": 750.0
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.9
+ },
+ "suspicious_text": null,
+ "notes": ""
+}

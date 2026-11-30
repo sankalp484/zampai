@@ -1,0 +1,33 @@
+{
+ "vendor_name": "Globex Packaging Co",
+ "invoice_number": "GP-3302",
+ "invoice_date": "2026-11-21",
+ "po_reference": "PO-1001",
+ "currency": "INR",
+ "subtotal": 1665.0,
+ "tax": 83.25,
+ "total": 1748.25,
+ "line_items": [
+  {
+   "description": "Corrugated boxes 40x30",
+   "quantity": 400,
+   "unit_price": 3.1,
+   "amount": 1240.0
+  },
+  {
+   "description": "Bubble wrap rolls",
+   "quantity": 10,
+   "unit_price": 42.5,
+   "amount": 425.0
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.9
+ },
+ "suspicious_text": null,
+ "notes": ""
+}

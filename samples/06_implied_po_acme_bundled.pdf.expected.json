@@ -1,0 +1,33 @@
+{
+ "vendor_name": "Acme Office Supplies",
+ "invoice_number": "INV-20455",
+ "invoice_date": "2026-11-14",
+ "po_reference": null,
+ "currency": "INR",
+ "subtotal": null,
+ "tax": null,
+ "total": 2368.4,
+ "line_items": [
+  {
+   "description": "Ergonomic office chairs",
+   "quantity": 4,
+   "unit_price": 560.0,
+   "amount": 2240.0
+  },
+  {
+   "description": "Delivery and assembly (incl. taxes)",
+   "quantity": 1,
+   "unit_price": 128.4,
+   "amount": 128.4
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.0
+ },
+ "suspicious_text": null,
+ "notes": ""
+}

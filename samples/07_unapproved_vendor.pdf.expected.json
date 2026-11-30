@@ -1,0 +1,27 @@
+{
+ "vendor_name": "Shadow Consulting LLC",
+ "invoice_number": "SC-001",
+ "invoice_date": "2026-11-20",
+ "po_reference": "PO-9999",
+ "currency": "USD",
+ "subtotal": 7500.0,
+ "tax": 0.0,
+ "total": 7500.0,
+ "line_items": [
+  {
+   "description": "Strategic advisory retainer",
+   "quantity": 1,
+   "unit_price": 7500.0,
+   "amount": 7500.0
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.9
+ },
+ "suspicious_text": null,
+ "notes": ""
+}

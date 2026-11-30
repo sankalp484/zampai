@@ -1,0 +1,6 @@
+po_number,vendor,amount,description
+PO-1001,Acme Office Supplies Ltd,5184.0,Q4 stationery and desk accessories
+PO-1002,Acme Office Supplies Ltd,2350.0,Ergonomic chairs (4)
+PO-2001,Northwind Logistics,20000.0,Q4 freight and warehousing - blanket PO
+PO-3001,BrightPath IT Services,9750.0,Managed IT support Oct-Dec
+PO-4001,Globex Packaging Co,2600.0,Packaging materials

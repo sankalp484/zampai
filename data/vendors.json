@@ -1,0 +1,31 @@
+[
+ {
+  "name": "Acme Office Supplies Ltd",
+  "aliases": [
+   "Acme Office Supplies",
+   "ACME Office Supplies Limited"
+  ],
+  "country": "IN"
+ },
+ {
+  "name": "Northwind Logistics",
+  "aliases": [
+   "Northwind Logistics Pvt Ltd"
+  ],
+  "country": "IN"
+ },
+ {
+  "name": "BrightPath IT Services",
+  "aliases": [
+   "BrightPath IT"
+  ],
+  "country": "IN"
+ },
+ {
+  "name": "Globex Packaging Co",
+  "aliases": [
+   "Globex Packaging Company"
+  ],
+  "country": "IN"
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "vendor_name": "Northwind Logistics",
+ "invoice_number": "NL-88301",
+ "invoice_date": "2026-11-05",
+ "po_reference": "PO-2001",
+ "currency": "INR",
+ "subtotal": 12000.0,
+ "tax": 600.0,
+ "total": 12600.0,
+ "line_items": [
+  {
+   "description": "Pallet freight Mumbai-Pune (Phase 1)",
+   "quantity": 40,
+   "unit_price": 200.0,
+   "amount": 8000.0
+  },
+  {
+   "description": "Warehousing - 4 weeks",
+   "quantity": 4,
+   "unit_price": 1000.0,
+   "amount": 4000.0
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.9
+ },
+ "suspicious_text": null,
+ "notes": ""
+}

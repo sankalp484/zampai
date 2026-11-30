@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+google-genai
+reportlab
+pillow
+python-dotenv

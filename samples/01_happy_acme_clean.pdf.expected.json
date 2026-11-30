@@ -1,0 +1,39 @@
+{
+ "vendor_name": "Acme Office Supplies Ltd",
+ "invoice_number": "INV-20418",
+ "invoice_date": "2026-11-03",
+ "po_reference": "PO-1001",
+ "currency": "INR",
+ "subtotal": 4800.0,
+ "tax": 384.0,
+ "total": 5184.0,
+ "line_items": [
+  {
+   "description": "Copier paper A4 (box)",
+   "quantity": 60,
+   "unit_price": 28.0,
+   "amount": 1680.0
+  },
+  {
+   "description": "Toner cartridges",
+   "quantity": 14,
+   "unit_price": 125.0,
+   "amount": 1750.0
+  },
+  {
+   "description": "Desk organisers",
+   "quantity": 40,
+   "unit_price": 34.25,
+   "amount": 1370.0
+  }
+ ],
+ "field_confidence": {
+  "vendor_name": 0.97,
+  "invoice_number": 0.95,
+  "invoice_date": 0.95,
+  "total": 0.96,
+  "po_reference": 0.9
+ },
+ "suspicious_text": null,
+ "notes": ""
+}
